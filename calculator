@@ -1,0 +1,24 @@
+<!-- BioSpark Water-Saver Calculator -->
+<div style="border: 2px solid #2e7d32; padding: 20px; border-radius: 10px; max-width: 400px; margin: 20px auto; font-family: sans-serif; background-color: #f1f8e9;">
+  <h3 style="color: #1b5e20;">💧 BioSpark Water-Saver Calculator</h3>
+  <p>How many minutes is your daily shower?</p>
+  <input type="number" id="showerMinutes" placeholder="e.g., 10" style="padding: 8px; width: 80%;">
+  <button onclick="calculateWater()" style="margin-top: 10px; padding: 8px 15px; background-color: #2e7d32; color: white; border: none; border-radius: 5px; cursor: pointer;">Calculate Impact</button>
+  <p id="waterResult" style="font-weight: bold; margin-top: 15px; color: #1b5e20;"></p>
+</div>
+
+<script>
+  function calculateWater() {
+    let minutes = document.getElementById("showerMinutes").value;
+    if (minutes <= 0 || minutes === "") {
+      document.getElementById("waterResult").innerText = "Please enter a valid number of minutes!";
+      return;
+    }
+    let yearlyLitres = minutes * 9.5 * 365;
+    let tip = minutes > 10 
+      ? "Tip: Cutting 2 minutes saves almost 7,000 litres a year!" 
+      : "Great job! Your shower time is already water-friendly.";
+    document.getElementById("waterResult").innerText = 
+      "You use " + yearlyLitres.toLocaleString() + " litres/year. " + tip;
+  }
+</script>
