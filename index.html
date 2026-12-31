@@ -1,101 +1,103 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>BioSpark</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 20px;
-      background-color: #f0f7f4;
-      color: #222;
-    }
-    header {
-      background-color: #2d6a4f;
-      color: white;
-      padding: 30px;
-      border-radius: 10px;
-      text-align: center;
-    }
-    section {
-      background: white;
-      padding: 20px;
-      margin-top: 20px;
-      border-radius: 10px;
-    }
-    h2 {
-      color: #2d6a4f;
-    }
-  </style>
-</head>
-<body>
+<!-- BioSpark Modern Eco-Tech Styling & Sections -->
+<style>
+  .biospark-container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1f2937;
+  }
+  .biospark-hero {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32, #00897b);
+    color: white;
+    padding: 40px 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(27, 94, 32, 0.2);
+  }
+  .biospark-hero h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.2em;
+    letter-spacing: 0.5px;
+  }
+  .biospark-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+  .biospark-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+  }
+  .biospark-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-top: 5px solid #2e7d32;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .biospark-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(46, 125, 50, 0.15);
+  }
+  .biospark-card h3 {
+    color: #1b5e20;
+    margin-top: 0;
+  }
+  .milestone-box {
+    background: #f1f8e9;
+    border-left: 6px solid #1b5e20;
+    padding: 20px 25px;
+    border-radius: 10px;
+    margin-top: 30px;
+  }
+</style>
 
-  <header>
-    <h1>BioSpark</h1>
-    <p>A yuoth-led EcoTech and Stem initiative protecting our local enviroment.</p>
-  </header>
+<div class="biospark-container">
+  <!-- Cool Gradient Banner -->
+  <div class="biospark-hero">
+    <div class="biospark-badge">🌱 Grade 7 Student STEM & Eco-Coding Project</div>
+    <h1>BioSpark: Tech for a Greener Brampton</h1>
+    <p style="font-size: 1.1em; max-width: 600px; margin: 0 auto; line-height: 1.5;">
+      Building interactive web tools using HTML, CSS, and JavaScript to help students and families reduce waste and save water.
+    </p>
+  </div>
 
-  <main>
-    <section>
-      <h2>Our Mission</h2>
-      <p>We are a youth-led STEM initiative dedicated to reducing e-waste, tracking local environmental data, and helping students learn how technology can solve real-world climate challenges.</p>
-    </section>
+  <!-- 3 Interactive-Style Eco Cards (Lift up when hovered!) -->
+  <div class="biospark-grid">
+    <div class="biospark-card">
+      <h3>💧 Water Conservation</h3>
+      <p>A standard showerhead uses ~9.5 litres per minute. Cutting just 2 minutes off a daily shower saves nearly <strong>7,000 litres</strong> of water a year!</p>
+    </div>
 
-    <section>
-      <h2>Our Impact So Far</h2>
-      <ul>
-        <li>0 batteries and old electronics collected</li>
-        <li>0 environmental workshops hosted</li>
-        <li>0 students reached</li>
-      </ul>
-    </section>
+    <div class="biospark-card">
+      <h3>♻️ Peel Region Recycling</h3>
+      <p>Greasy pizza boxes belong in the <strong>Green Bin</strong>, while coffee cups go in the <strong>Garbage</strong> due to their plastic lining.</p>
+    </div>
 
-    <section>
-      <h2>Get Involved</h2>
-      <p>Have old chargers, batteries, or electronics to recycle? Check back soon for our upcoming community collection dates and free STEM guides!</p>
-    </section>
-  </main>
+    <div class="biospark-card">
+      <h3>🌿 Local Ecosystems</h3>
+      <p>Reducing road salt and litter helps protect Brampton's <strong>Etobicoke Creek</strong> watershed and local wildlife habitats.</p>
+    </div>
+  </div>
 
-</body><!-- BioSpark Interactive Calculator Button & Pop-up Box -->
-<div style="text-align: center; margin: 20px 0; font-family: sans-serif;">
-  <!-- The Button -->
-  <button onclick="toggleCalculator()" style="padding: 12px 24px; font-size: 16px; font-weight: bold; background-color: #2e7d32; color: white; border: none; border-radius: 8px; cursor: pointer;">
-    💧 Open Water-Saver Calculator
-  </button>
-
-  <!-- Hidden Calculator Box (Appears when button is clicked) -->
-  <div id="calculatorBox" style="display: none; border: 2px solid #2e7d32; padding: 20px; border-radius: 10px; max-width: 400px; margin: 15px auto; background-color: #f1f8e9; text-align: left;">
-    <h3 style="color: #1b5e20; margin-top: 0;">💧 BioSpark Water-Saver Calculator</h3>
-    <p>How many minutes is your daily shower?</p>
-    <input type="number" id="showerMinutes" placeholder="e.g., 10" style="padding: 8px; width: 85%; margin-bottom: 10px;">
-    <br>
-    <button onclick="calculateWater()" style="padding: 8px 16px; background-color: #1b5e20; color: white; border: none; border-radius: 5px; cursor: pointer;">Calculate Impact</button>
-    <p id="waterResult" style="font-weight: bold; margin-top: 15px; color: #1b5e20;"></p>
+  <!-- STEM Achievements & Creator Box -->
+  <div class="milestone-box">
+    <h3 style="color: #1b5e20; margin-top: 0;">🚀 About the Creator & STEM Milestones</h3>
+    <ul style="line-height: 1.8; margin-bottom: 0;">
+      <li><strong>Creator:</strong> Grade 7 Student in Brampton, ON passionate about coding and environmental science.</li>
+      <li><strong>Problem-Solving:</strong> Placed <strong>Top 4 in my school</strong> on the University of Waterloo Grade 7 Beaver Computing Challenge.</li>
+      <li><strong>Tech Stack:</strong> Built from scratch and hosted on GitHub Pages using HTML, CSS, and JavaScript.</li>
+    </ul>
   </div>
 </div>
+ 
 
-<script>
-  // Opens and closes the calculator when the button is clicked
-  function toggleCalculator() {
-    let box = document.getElementById("calculatorBox");
-    box.style.display = (box.style.display === "none") ? "block" : "none";
-  }
-
-  // Calculates the water usage
-  function calculateWater() {
-    let minutes = document.getElementById("showerMinutes").value;
-    if (minutes <= 0 || minutes === "") {
-      document.getElementById("waterResult").innerText = "Please enter a valid number of minutes!";
-      return;
-    }
-    let yearlyLitres = minutes * 9.5 * 365;
-    let tip = minutes > 10 
-      ? "Tip: Cutting 2 minutes saves almost 7,000 litres a year!" 
-      : "Great job! Your shower time is already water-friendly.";
-    document.getElementById("waterResult").innerText = 
-      "You use " + yearlyLitres.toLocaleString() + " litres/year. " + tip;
-  }
-</script>
-</html>
