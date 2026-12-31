@@ -58,5 +58,44 @@
     </section>
   </main>
 
-</body>
+</body><!-- BioSpark Interactive Calculator Button & Pop-up Box -->
+<div style="text-align: center; margin: 20px 0; font-family: sans-serif;">
+  <!-- The Button -->
+  <button onclick="toggleCalculator()" style="padding: 12px 24px; font-size: 16px; font-weight: bold; background-color: #2e7d32; color: white; border: none; border-radius: 8px; cursor: pointer;">
+    💧 Open Water-Saver Calculator
+  </button>
+
+  <!-- Hidden Calculator Box (Appears when button is clicked) -->
+  <div id="calculatorBox" style="display: none; border: 2px solid #2e7d32; padding: 20px; border-radius: 10px; max-width: 400px; margin: 15px auto; background-color: #f1f8e9; text-align: left;">
+    <h3 style="color: #1b5e20; margin-top: 0;">💧 BioSpark Water-Saver Calculator</h3>
+    <p>How many minutes is your daily shower?</p>
+    <input type="number" id="showerMinutes" placeholder="e.g., 10" style="padding: 8px; width: 85%; margin-bottom: 10px;">
+    <br>
+    <button onclick="calculateWater()" style="padding: 8px 16px; background-color: #1b5e20; color: white; border: none; border-radius: 5px; cursor: pointer;">Calculate Impact</button>
+    <p id="waterResult" style="font-weight: bold; margin-top: 15px; color: #1b5e20;"></p>
+  </div>
+</div>
+
+<script>
+  // Opens and closes the calculator when the button is clicked
+  function toggleCalculator() {
+    let box = document.getElementById("calculatorBox");
+    box.style.display = (box.style.display === "none") ? "block" : "none";
+  }
+
+  // Calculates the water usage
+  function calculateWater() {
+    let minutes = document.getElementById("showerMinutes").value;
+    if (minutes <= 0 || minutes === "") {
+      document.getElementById("waterResult").innerText = "Please enter a valid number of minutes!";
+      return;
+    }
+    let yearlyLitres = minutes * 9.5 * 365;
+    let tip = minutes > 10 
+      ? "Tip: Cutting 2 minutes saves almost 7,000 litres a year!" 
+      : "Great job! Your shower time is already water-friendly.";
+    document.getElementById("waterResult").innerText = 
+      "You use " + yearlyLitres.toLocaleString() + " litres/year. " + tip;
+  }
+</script>
 </html>
